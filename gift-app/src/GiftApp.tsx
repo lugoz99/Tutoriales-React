@@ -1,30 +1,11 @@
-import { useState } from 'react';
 import GifList from './gifs/components/GifList';
 import PreviousSearches from './gifs/components/PreviousSearches';
+import { useGifs } from './gifs/hooks/useGifs';
 import { CustomHeader } from './shared/components/CustomHeader';
 import CustomSearch from './shared/components/CustomSearch';
-import { getGifByQuery } from './gifs/actions/get-gifs-by-query';
-import type { Gif } from './gifs/interfaces/gif';
 
 export const GiftApp = () => {
-  const [previousTerms, setpreviousTerms] = useState<string[]>([]);
-
-  const [gifs, setGifs] = useState<Gif[]>([]);
-
-  const handleTermClicked = (term: string) => {
-    // setpreviousTerms(term);
-    console.log(term);
-  };
-
-  const handleSearch = async (query: string = '') => {
-    const cleanQuery = query.toLowerCase().trim();
-    if (cleanQuery.length === 0 || previousTerms.includes(cleanQuery)) return;
-    // primero posicion, resto
-    setpreviousTerms([cleanQuery, ...previousTerms].slice(0, 7));
-
-    const gifQuery = await getGifByQuery(query);
-    setGifs(gifQuery);
-  };
+  const { handleSearch, handleTermClicked, gifs, previousTerms } = useGifs();
 
   return (
     <>

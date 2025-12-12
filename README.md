@@ -260,4 +260,8 @@ function Contador() {
 
 - `contador` → valor del estado
 - `setContador` → función para actualizarlo
-- `useState(0)` → valor inicial
+- ## `useState(0)` → valor inicial
+
+## Custom Hooks
+
+nos ayuda separar la logica de nuestros componentes
